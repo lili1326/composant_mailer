@@ -47,6 +47,14 @@ class ContactController extends AbstractController
                     $this->getParameter('kernel.project_dir') . '/public/images/logo.png',
                     'logo_cid'
                 );
+
+                // Pièce jointe PDF si existante ( pas fini)
+                $pdfPath = $this->getParameter('kernel.project_dir') . '/public/pdf/Reponse.pdf';
+
+                if (file_exists($pdfPath)) {
+                    $email->attachFromPath($pdfPath, 'Reponse.pdf', 'application/pdf');
+                }
+
              
             // Envoyer l’email
             $mailer->send($email);

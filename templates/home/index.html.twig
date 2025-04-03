@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Bienvenue
+{% endblock %}
+
+{% block body %}
+	<div class="container text-center mt-5">
+		<h1 class="display-4">Bienvenue sur notre site d'inscription 🎉</h1>
+		<p class="lead mt-4">
+			Remplissez notre formulaire simple et rapide  !
+		</p>
+
+		<a href="{{ path('app_contact') }}" class="btn btn-lg btn-success mt-3">
+			👉 S'inscrire maintenant
+		</a>
+	</div>
+{% endblock %}

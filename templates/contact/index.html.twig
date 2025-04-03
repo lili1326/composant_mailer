@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact
+{% endblock %}
+
+{% block body %}
+	<div class="container mt-5">
+		<h1>Contactez-nous</h1>
+
+		{% for message in app.flashes('success') %}
+			<div class="alert alert-success">{{ message }}</div>
+		{% endfor %}
+
+		{{ form_start(form, {'attr': {'data-turbo': 'false'}}) }}
+		{{ form_row(form.username) }}
+		{{ form_row(form.email) }}
+		{{ form_row(form.subject) }}
+		{{ form_row(form.message) }}
+		<button type="submit">Envoyer</button>
+		{{ form_end(form) }}
+	</div>
+{% endblock %}
